@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Smartilino | Knowledge and Innovation</title>
+<title>Smartilino | Learning Hub</title>
 
 <style>
 * {
@@ -37,12 +36,13 @@ nav {
   text-align: center;
   position: sticky;
   top: 0;
+  z-index: 10;
 }
 
 nav a {
   color: white;
   text-decoration: none;
-  margin: 12px;
+  margin: 10px;
   font-weight: bold;
 }
 
@@ -51,7 +51,7 @@ nav a:hover {
 }
 
 section {
-  padding: 65px 20px;
+  padding: 60px 20px;
   text-align: center;
 }
 
@@ -65,19 +65,15 @@ section {
   color: #182848;
 }
 
-.hero p {
-  font-size: 18px;
-  color: #555;
-}
-
 button {
   background: #182848;
   color: white;
   border: none;
-  padding: 14px 28px;
+  padding: 13px 24px;
   border-radius: 8px;
   cursor: pointer;
-  font-size: 16px;
+  margin: 5px;
+  font-size: 15px;
 }
 
 button:hover {
@@ -98,7 +94,7 @@ button:hover {
 
 .card {
   background: white;
-  padding: 30px;
+  padding: 25px;
   border-radius: 12px;
   width: 280px;
   box-shadow: 0 3px 12px #00000015;
@@ -106,6 +102,24 @@ button:hover {
 
 .card h3 {
   color: #182848;
+}
+
+.grade-card {
+  width: 160px;
+}
+
+.grade-card button {
+  width: 100%;
+}
+
+#gradeContent {
+  display: none;
+  background: white;
+  padding: 35px 15px;
+}
+
+.subject-card {
+  width: 260px;
 }
 
 footer {
@@ -118,12 +132,12 @@ footer {
 @media(max-width:600px) {
   nav a {
     display: inline-block;
-    margin: 8px;
-    font-size: 14px;
+    font-size: 13px;
+    margin: 6px;
   }
 
   .hero h2 {
-    font-size: 30px;
+    font-size: 29px;
   }
 }
 </style>
@@ -140,14 +154,15 @@ footer {
 <a href="#home">Home</a>
 <a href="#about">About</a>
 <a href="#services">Services</a>
+<a href="#learning">Learning Hub</a>
 <a href="#contact">Contact</a>
 </nav>
 
 <section class="hero" id="home">
 <h2>Welcome to Smartilino</h2>
 <p>Your ideas. Your knowledge. Your digital world.</p>
-<a href="#services">
-<button>Explore Now</button>
+<a href="#learning">
+<button>Start Learning</button>
 </a>
 </section>
 
@@ -184,6 +199,60 @@ more accessible to everyone.
 </div>
 </section>
 
+<section id="learning">
+
+<h2>Smartilino Learning Hub</h2>
+<p>Select your grade level to start learning.</p>
+
+<div class="services-container">
+
+<div class="card grade-card">
+<h3>Grade 7</h3>
+<button onclick="openGrade(7)">Explore</button>
+</div>
+
+<div class="card grade-card">
+<h3>Grade 8</h3>
+<button onclick="openGrade(8)">Explore</button>
+</div>
+
+<div class="card grade-card">
+<h3>Grade 9</h3>
+<button onclick="openGrade(9)">Explore</button>
+</div>
+
+<div class="card grade-card">
+<h3>Grade 10</h3>
+<button onclick="openGrade(10)">Explore</button>
+</div>
+
+<div class="card grade-card">
+<h3>Grade 11</h3>
+<button onclick="openGrade(11)">Explore</button>
+</div>
+
+<div class="card grade-card">
+<h3>Grade 12</h3>
+<button onclick="openGrade(12)">Explore</button>
+</div>
+
+</div>
+
+</section>
+
+<section id="gradeContent">
+
+<h2 id="gradeTitle">Grade Level</h2>
+<p>Select a subject.</p>
+
+<div class="services-container" id="subjectList"></div>
+
+<br>
+
+<button onclick="backToGrades()">Back to Grades</button>
+
+</section>
+
 <section class="contact" id="contact">
 <h2>Contact Us</h2>
 <p>Have questions or suggestions?</p>
@@ -197,43 +266,70 @@ Get in Touch
 <p>© 2026 Smartilino. All Rights Reserved.</p>
 <p>Knowledge • Innovation • Creativity</p>
 </footer>
-<section id="learning">
-<h2>Smartilino Learning Hub</h2>
-<p>Select your grade level to start learning</p>
 
-<div class="services-container">
+<script>
 
-<div class="card">
-<h3>Grade 7</h3>
-<button onclick="alert('Grade 7 Learning Materials')">Explore</button>
-</div>
+const subjects = {
+7: ["English", "Mathematics", "Science", "Filipino", "Araling Panlipunan", "MAPEH", "TLE", "Values Education"],
+8: ["English", "Mathematics", "Science", "Filipino", "Araling Panlipunan", "MAPEH", "TLE", "Values Education"],
+9: ["English", "Mathematics", "Science", "Filipino", "Araling Panlipunan", "MAPEH", "TLE", "Values Education"],
+10: ["English", "Mathematics", "Science", "Filipino", "Araling Panlipunan", "MAPEH", "TLE", "Values Education"],
+11: ["Oral Communication", "General Mathematics", "Earth Science", "Philosophy", "PE and Health"],
+12: ["Reading and Writing", "Statistics", "Earth Science", "Media and Information Literacy", "PE and Health"]
+};
 
-<div class="card">
-<h3>Grade 8</h3>
-<button onclick="alert('Grade 8 Learning Materials')">Explore</button>
-</div>
+function openGrade(grade) {
 
-<div class="card">
-<h3>Grade 9</h3>
-<button onclick="alert('Grade 9 Learning Materials')">Explore</button>
-</div>
+document.getElementById("gradeContent").style.display = "block";
 
-<div class="card">
-<h3>Grade 10</h3>
-<button onclick="alert('Grade 10 Learning Materials')">Explore</button>
-</div>
+document.getElementById("gradeTitle").innerText =
+"Grade " + grade + " Learning Materials";
 
-<div class="card">
-<h3>Grade 11</h3>
-<button onclick="alert('Grade 11 Learning Materials')">Explore</button>
-</div>
+const list = document.getElementById("subjectList");
 
-<div class="card">
-<h3>Grade 12</h3>
-<button onclick="alert('Grade 12 Learning Materials')">Explore</button>
-</div>
+list.innerHTML = "";
 
-</div>
-</section>
+subjects[grade].forEach(subject => {
+
+const card = document.createElement("div");
+
+card.className = "card subject-card";
+
+const title = document.createElement("h3");
+title.innerText = subject;
+
+const description = document.createElement("p");
+description.innerText = "Explore learning resources for " + subject;
+
+const button = document.createElement("button");
+button.innerText = "Open Resources";
+
+button.onclick = function() {
+alert("Resources for Grade " + grade + " " + subject +
+" will be available here.");
+};
+
+card.appendChild(title);
+card.appendChild(description);
+card.appendChild(button);
+
+list.appendChild(card);
+
+});
+
+document.getElementById("gradeContent").scrollIntoView();
+
+}
+
+function backToGrades() {
+
+document.getElementById("gradeContent").style.display = "none";
+
+document.getElementById("learning").scrollIntoView();
+
+}
+
+</script>
+
 </body>
 </html>
